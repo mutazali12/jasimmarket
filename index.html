@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر أبطال كمال الأجسام | PowerFuel Store</title>
+    
+    <style>
+        :root {
+            --primary-color: #ff6600; /* لون برتقالي جريء وجذاب */
+            --secondary-color: #1a202c; /* لون داكن للقوة */
+            --background-color: #f8f9fa;
+            --card-background: #ffffff;
+            --text-color: #333;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        /* تنسيقات عامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            direction: rtl;
+            padding-top: 80px; /* لترك مساحة للـ Header الثابت */
+        }
+
+        /* الرأس (Header) */
+        .next-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background-color: var(--secondary-color);
+            border-bottom: 1px solid #333;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: white;
+            margin-right: 1.5rem;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-icon {
+            cursor: pointer;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            background-color: var(--primary-color);
+            color: white;
+            transition: background-color 0.2s;
+        }
+
+        .cart-icon:hover {
+            background-color: #e65c00;
+        }
+
+        /* شبكة المنتجات (Products Grid) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 2rem 5%;
+        }
+
+        /* بطاقة المنتج (Product Card) */
+        .product-card {
+            background-color: var(--card-background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .product-info {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-price {
+            color: #0070f3;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: auto;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            margin-top: 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #e65c00;
+        }
+
+        /* نافذة وصف المنتج (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 12px;
+            width: 80%;
+            max-width: 900px; /* تحديد عرض أقصى */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .close-button {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            cursor: pointer;
+        }
+
+        .close-button:hover,
+        .close-button:focus {
+            color: #000;
+            text-decoration: none;
+        }
+
+        #modal-details {
+            display: flex;
+            gap: 30px;
+            text-align: right;
+        }
+
+        #modal-details img {
+            max-width: 45%;
+            height: auto;
+            border-radius: var(--border-radius);
+            object-fit: cover;
+            align-self: flex-start;
+        }
+
+        .modal-text-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-text-content h2 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+
+        .modal-text-content p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .modal-price {
+            font-size: 1.8rem;
+            color: #0070f3;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* تنسيقات الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .next-header {
+                flex-direction: column;
+                padding: 1rem 5%;
+                height: auto;
+            }
+            .next-header nav {
+                margin: 10px 0;
+            }
+            .cart-icon {
+                margin-top: 10px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            #modal-details {
+                flex-direction: column;
+            }
+            #modal-details img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="next-header">
+        <h1 class="logo">PowerFuel Store</h1>
+        <nav>
+            <a href="#" class="nav-link">الرئيسية</a>
+            <a href="#" class="nav-link">بروتينات</a>
+            <a href="#" class="nav-link">كرياتين</a>
+            <a href="#" class="nav-link">فيتامينات</a>
+        </nav>
+        <div class="cart-icon" id="cart-icon">
+            🛒 سلة المشتريات (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <main class="products-grid">
+        </main>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <div id="modal-details">
+                </div>
+        </div>
+    </div>
+
+    <script>
+        // بيانات المنتجات (مكملات كمال الأجسام)
+        const products = [
+            {
+                id: 101,
+                title: "بروتين واي إيزوليت فائق النقاء (2 كجم)",
+                description: "أفضل أنواع البروتين لنمو العضلات. سريع الامتصاص، يحتوي على 25غ بروتين لكل سكوب و 1غ كربوهيدرات فقط. مثالي لمرحلة التنشيف وبناء العضلات الصافية.",
+                usage: "يُستخدم سكوب واحد بعد التمرين مباشرة أو بين الوجبات.",
+                price: 349.99,
+                image: "https://via.placeholder.com/400x400/FF6600/FFFFFF?text=Whey+Isolate",
+                category: "بروتينات"
+            },
+            {
+                id: 102,
+                title: "كرياتين مونوهيدرات (300 غرام)",
+                description: "مكمل القوة والطاقة الأشهر. يزيد من الأداء البدني في التمارين المتتالية القصيرة وعالية الكثافة (مثل رفع الأثقال). يدعم زيادة الكتلة العضلية والقوة.",
+                usage: "يُخلط 5 غرام يومياً مع الماء أو العصير، حتى في أيام الراحة.",
+                price: 119.50,
+                image: "https://via.placeholder.com/400x400/1A202C/FFFFFF?text=Creatine",
+                category: "كرياتين"
+            },
+            {
+                id: 103,
+                title: "مكمل BCAA لتحسين الاستشفاء العضلي",
+                description: "الأحماض الأمينية متفرعة السلسلة (Leucine, Isoleucine, Valine). يقلل من هدم العضلات أثناء التمرين ويُسرّع عملية الاستشفاء بعدها.",
+                usage: "يُشرب ممزوجاً بالماء أثناء التمرين.",
+                price: 175.00,
+                image: "https://via.placeholder.com/400x400/0070F3/FFFFFF?text=BCAA+Recovery",
+                category: "أحماض أمينية"
+            },
+            {
+                id: 104,
+                title: "الفيتامينات المتعددة للرياضيين (90 حبة)",
+                description: "مزيج شامل من الفيتامينات والمعادن لدعم الصحة العامة، تعزيز المناعة، وضمان أداء جميع الوظائف الحيوية للجسم الرياضي.",
+                usage: "حبة واحدة يومياً مع وجبة الإفطار.",
+                price: 89.99,
+                image: "https://via.placeholder.com/400x400/10B981/FFFFFF?text=Multivitamin",
+                category: "فيتامينات"
+            }
+        ];
+
+        let cart = [];
+        const productsGrid = document.querySelector('.products-grid');
+        const cartCountElement = document.getElementById('cart-count');
+        const modal = document.getElementById("product-modal");
+        const modalDetails = document.getElementById("modal-details");
+        const closeModalButton = document.querySelector(".close-button");
+
+        /**
+         * دالة إنشاء بطاقة المنتج (Product Card)
+         */
+        function createProductCard(product) {
+            const card = document.createElement('div');
+            card.classList.add('product-card');
+
+            const image = document.createElement('img');
+            image.classList.add('product-image');
+            image.src = product.image;
+            image.alt = product.title;
+
+            const info = document.createElement('div');
+            info.classList.add('product-info');
+
+            const title = document.createElement('h2');
+            title.classList.add('product-title');
+            title.textContent = product.title;
+
+            const usageShort = document.createElement('p');
+            usageShort.textContent = product.usage.split('.')[0] + '.';
+            usageShort.style.fontSize = '0.9rem';
+            usageShort.style.color = '#666';
+
+            const price = document.createElement('p');
+            price.classList.add('product-price');
+            price.textContent = `${product.price.toFixed(2)} ر.س`;
+
+            const addToCartButton = document.createElement('button');
+            addToCartButton.classList.add('add-to-cart-btn');
+            addToCartButton.textContent = '🏋️ اطلب الآن';
+            addToCartButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                addToCart(product);
+            });
+
+            info.appendChild(title);
+            info.appendChild(usageShort);
+            info.appendChild(price);
+            info.appendChild(addToCartButton);
+
+            card.appendChild(image);
+            card.appendChild(info);
+
+            card.addEventListener('click', () => showProductDetails(product));
+
+            return card;
+        }
+
+        /**
+         * دالة لعرض تفاصيل المنتج في نافذة Modal
+         */
+        function showProductDetails(product) {
+            modalDetails.innerHTML = `
+                <img src="${product.image}" alt="${product.title}">
+                <div class="modal-text-content">
+                    <h2>${product.title}</h2>
+                    
+                    <p style="font-weight: 600; color: var(--secondary-color);">الفئة: ${product.category}</p>
+                    
+                    <p class="modal-description">${product.description}</p>
+                    
+                    <h3 style="color: var(--primary-color); margin-top: 15px;">طريقة الاستخدام:</h3>
+                    <p>${product.usage}</p>
+                    
+                    <p class="modal-price">${product.price.toFixed(2)} ر.س</p>
+                    <button class="add-to-cart-btn" id="modal-add-to-cart">🛒 إضافة إلى خطة التغذية</button>
+                </div>
+            `;
+
+            document.getElementById('modal-add-to-cart').addEventListener('click', () => {
+                addToCart(product);
+                modal.style.display = "none";
+            });
+
+            modal.style.display = "block";
+        }
+
+        /**
+         * دالة عرض المنتجات في الصفحة
+         */
+        function renderProducts() {
+            products.forEach(product => {
+                productsGrid.appendChild(createProductCard(product));
+            });
+        }
+
+        /**
+         * دالة لإضافة منتج إلى السلة وتحديث العدد في الهيدر
+         */
+        function addToCart(product) {
+            cart.push(product);
+            cartCountElement.textContent = cart.length;
+            alert(`${product.title} تمت إضافته إلى السلة بنجاح! حان وقت البناء!`);
+        }
+
+        // ------------------ منطق الـ Modal و الأحداث ------------------
+        closeModalButton.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        document.getElementById('cart-icon').addEventListener('click', () => {
+            alert(`لديك ${cart.length} منتج في السلة. (هذا المكان مخصص لصفحة السلة الكاملة)`);
+        });
+
+        // بدء عرض المنتجات عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', renderProducts);
+    </script>
+</body>
+</html>
